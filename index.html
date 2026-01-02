@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caça ao Tesouro</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f8f6;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 20px;
+      text-align: center;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 12px;
+    }
+
+    h1, h2, p {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff6f61;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin: 10px 0;
+    }
+
+    button:hover {
+      background-color: #ff3b2e;
+    }
+
+    .option-button {
+      display: block;
+      width: 100%;
+      background-color: #4a90e2;
+    }
+
+    .option-button:hover {
+      background-color: #357ABD;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .agenda {
+      text-align: left;
+      margin: 20px 0;
+    }
+
+    .agenda div {
+      margin-bottom: 15px;
+      background-color: #f1f1f1;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Página 1 - Abertura -->
+  <div class="container" id="page1">
+    <h1>Parabéns Meu Benzinho!</h1>
+    <p>Você está quase no fim! Mas pra encontrar o tesouro, 
+      ainda precisa passar por alguns desafios. Está pronta?</p>
+    <button onclick="showPage('page2')">Nasci Pronta!</button> <button onclick="showPage('page-que-pena')">Sei não...</button>
+  </div>
+
+  <!-- Página Que Peninha -->
+  <div class="container hidden" id="page-que-pena">
+    <h1>Que isso!? Esse não é o espirito!</h1>
+    <p>Vamos tentar de novo... Está pronta???</p>
+    <button onclick="showPage('page2')">To prontissima!</button> 
+  </div>
+
+
+  <!-- Página 2 - Desafio 1 -->
+  <div class="container hidden" id="page2">
+    <h2>Desafio 1</h2>
+    <p>Qual primeiro filme (completo) vimos juntos?</p>
+    <button class="option-button" onclick="showPage('error-page1')">Star Wars Ep 1</button>
+    <button class="option-button" onclick="showPage('error-page1')">Before Sunrise</button>
+    <button class="option-button" onclick="showPage('page3')">Truque de Mestre 3</button>
+    <button class="option-button" onclick="showPage('error-page1')">500 Days of Summer</button>
+  </div>
+
+  <!-- Pagina Erro - Desafio 1 -->
+  <div class="container hidden" id="error-page1">
+    <h1>Vishhhh...</h1>
+    <p>Não é bem isso, mas tenta de novo!</p>
+    <button onclick="showPage('page2')">Voltar</button>
+  </div>
+
+
+  <!-- Página 3 - Desafio 2 -->
+  <div class="container hidden" id="page3">
+    <h2>Desafio 2</h2>
+    <p>Qual o primeiro apelido que você me deu?</p>
+    <input type="text" id="answer2" placeholder="Digite sua resposta aqui">
+    <br>
+    <button onclick="checkAnswer2()">Enviar</button>
+    <p id="error2" style="color:red;"></p>
+  </div>
+
+  <!-- Página 4 - Desafio 3 -->
+  <div class="container hidden" id="page4">
+    <h2>Desafio 3</h2>
+    <p>E como desafio final, preciso fazer a pergunta: Quer namorar comigo?</p>
+    
+    <button onclick="showPage('final')">Sim!</button> <button onclick="showPage('final')">Sim!</button>
+    <p>(se não quiser dorme que passa)</p>
+  </div>
+
+  <!-- Página Final -->
+  <div class="container hidden" id="final">
+    <h1>Parabéns Benzinho! Você conseguiu!</h1>
+    <p>Agora para receber seu presente final me mande uma mensagem com a senha: P1ng03hL1nd0</p>
+
+    
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.container').forEach(div => div.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function checkAnswer2() {
+      const answer = document.getElementById('answer2').value.trim().toLowerCase();
+      if(answer === "ticoliteco") {
+        showPage('page4');
+      } else {
+        document.getElementById('error2').innerText = "Resposta incorreta. Tente novamente!";
+      }
+    }
+  </script>
+</body>
+</html>
+
